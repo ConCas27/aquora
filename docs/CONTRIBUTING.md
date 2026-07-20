@@ -32,6 +32,12 @@ pnpm test:e2e          # for changes affecting user journeys
 
 CI runs the same steps (see `.github/workflows/ci.yml`).
 
+To watch the e2e tests run — e.g. while debugging a failure — use
+`pnpm test:e2e:headed` (visible browser) or `pnpm test:e2e:ui` (Playwright UI
+with watch mode and time-travel). Pass extra flags via `pnpm exec playwright
+test <flags>`; passing them through `pnpm test:e2e -- <flags>` does **not** work,
+because the trailing `--` is forwarded to Playwright and the flags are ignored.
+
 ## Commit messages
 
 - Written in **English**.

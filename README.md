@@ -41,17 +41,19 @@ pnpm dev --open       # …and open it in a browser
 
 ## Common scripts
 
-| Command          | What it does                                     |
-| ---------------- | ------------------------------------------------ |
-| `pnpm dev`       | Start the development server with HMR.           |
-| `pnpm build`     | Produce the static production build in `build/`. |
-| `pnpm preview`   | Serve the production build locally.              |
-| `pnpm check`     | Type-check with `svelte-check`.                  |
-| `pnpm lint`      | Check formatting (Prettier) and lint (ESLint).   |
-| `pnpm format`    | Auto-format the codebase with Prettier.          |
-| `pnpm test`      | Run unit tests, then e2e tests.                  |
-| `pnpm test:unit` | Run Vitest (unit + component).                   |
-| `pnpm test:e2e`  | Run Playwright end-to-end tests.                 |
+| Command                | What it does                                     |
+| ---------------------- | ------------------------------------------------ |
+| `pnpm dev`             | Start the development server with HMR.           |
+| `pnpm build`           | Produce the static production build in `build/`. |
+| `pnpm preview`         | Serve the production build locally.              |
+| `pnpm check`           | Type-check with `svelte-check`.                  |
+| `pnpm lint`            | Check formatting (Prettier) and lint (ESLint).   |
+| `pnpm format`          | Auto-format the codebase with Prettier.          |
+| `pnpm test`            | Run unit tests, then e2e tests.                  |
+| `pnpm test:unit`       | Run Vitest (unit + component).                   |
+| `pnpm test:e2e`        | Run Playwright end-to-end tests (headless).      |
+| `pnpm test:e2e:headed` | Run e2e tests in a visible browser window.       |
+| `pnpm test:e2e:ui`     | Open the Playwright UI (watch, time-travel).     |
 
 ## Project structure
 
