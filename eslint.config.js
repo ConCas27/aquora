@@ -2,6 +2,7 @@ import prettier from 'eslint-config-prettier';
 import path from 'node:path';
 import js from '@eslint/js';
 import svelte from 'eslint-plugin-svelte';
+import tsdoc from 'eslint-plugin-tsdoc';
 import { defineConfig, includeIgnoreFile } from 'eslint/config';
 import globals from 'globals';
 import ts from 'typescript-eslint';
@@ -31,6 +32,15 @@ export default defineConfig(
 				extraFileExtensions: ['.svelte'],
 				parser: ts.parser
 			}
+		}
+	},
+	{
+		// Enforce valid TSDoc syntax in doc comments across all TypeScript and
+		// Svelte source. See docs/CONVENTIONS.md for the documentation standard.
+		files: ['**/*.ts', '**/*.svelte', '**/*.svelte.ts', '**/*.svelte.js'],
+		plugins: { tsdoc },
+		rules: {
+			'tsdoc/syntax': 'warn'
 		}
 	},
 	{

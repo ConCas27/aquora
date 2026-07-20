@@ -27,6 +27,7 @@ structured so that swap touches one file (see "The API seam" below).
 ## Golden rules
 
 - **Language:** all code, comments, docs and commit messages are in **English**. Only user-facing strings are translated, and those live in locale JSON files — never hard-code user-facing text in components.
+- **Document with TSDoc:** every exported function/type/interface/class/const gets a `/** … */` TSDoc comment; components get a `<!-- @component … -->` comment. Use `@param name - desc`, `@returns`, `@throws`, `@remarks`, `@example`, `{@link}` — never put types in tags. Syntax is enforced by `eslint-plugin-tsdoc`. Full rules in `docs/CONVENTIONS.md`.
 - **Runes only:** this is Svelte 5. Do not use legacy `export let`, `$:` reactive statements, or stores-as-props patterns for component state.
 - **Keep the domain pure:** business logic in `src/lib/domain` must not import Svelte, SvelteKit or any UI/browser API. It stays framework-agnostic and unit-tested.
 - **Go through the repository:** UI and pages read data via `speciesRepository` (`$lib`), never by importing seed data directly.

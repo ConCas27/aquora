@@ -24,6 +24,7 @@ dedicated content **API** can be added later without touching the UI — see
 | Unit / component | [Vitest](https://vitest.dev)                                            |
 | End-to-end       | [Playwright](https://playwright.dev)                                    |
 | Lint / format    | ESLint + Prettier                                                       |
+| Code docs        | [TSDoc](https://tsdoc.org) (enforced via `eslint-plugin-tsdoc`)         |
 
 ## Prerequisites
 

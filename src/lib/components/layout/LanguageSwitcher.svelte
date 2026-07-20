@@ -1,13 +1,23 @@
+<!--
+@component
+Dropdown that lets the user switch the active UI language. Renders one option
+per supported locale and persists the choice via `setLocale`.
+-->
 <script lang="ts">
 	import { locale, _ } from 'svelte-i18n';
 	import { SUPPORTED_LOCALES, setLocale, type Locale } from '$lib/i18n';
 
-	// Human-readable names shown in the dropdown (endonyms).
+	/** Human-readable names shown in the dropdown (endonyms). */
 	const LOCALE_LABELS: Record<Locale, string> = {
 		en: 'English',
 		es: 'Español'
 	};
 
+	/**
+	 * Handles a change of the language `<select>` and applies the new locale.
+	 *
+	 * @param event - The `change` event whose target holds the chosen locale.
+	 */
 	async function onChange(event: Event) {
 		const value = (event.currentTarget as HTMLSelectElement).value as Locale;
 		await setLocale(value);

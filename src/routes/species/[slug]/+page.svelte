@@ -1,3 +1,8 @@
+<!--
+@component
+Species detail page: shows a single species' names and care facts as a
+definition list.
+-->
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { _ } from 'svelte-i18n';
@@ -5,9 +10,11 @@
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
+
+	/** The species being displayed, from the page load. */
 	const species = $derived(data.species);
 
-	// (label key, value) pairs rendered as a definition list.
+	/** `(label key, value)` pairs rendered as the care-facts definition list. */
 	const facts = $derived([
 		{ key: 'species.waterType', value: species.waterType },
 		{ key: 'species.temperament', value: species.temperament },

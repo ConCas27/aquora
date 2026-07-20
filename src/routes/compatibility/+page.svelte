@@ -1,3 +1,8 @@
+<!--
+@component
+Compatibility checker page: the user selects two or more species and sees the
+combined verdict from the compatibility engine, plus the reasons per pair.
+-->
 <script lang="ts">
 	import { _ } from 'svelte-i18n';
 	import { checkCompatibility, type CompatibilityLevel } from '$lib';
@@ -5,13 +10,16 @@
 
 	let { data }: { data: PageData } = $props();
 
-	// Ids of the currently selected species.
+	/** Ids of the currently selected species. */
 	let selectedIds = $state<string[]>([]);
 
+	/** The species objects matching {@link selectedIds}. */
 	const selected = $derived(data.species.filter((s) => selectedIds.includes(s.id)));
+
+	/** Live compatibility report recomputed whenever the selection changes. */
 	const report = $derived(checkCompatibility(selected));
 
-	// Map the engine's verdict to a translated label and a color treatment.
+	/** Maps each verdict level to its translation key and Tailwind color classes. */
 	const LEVEL_STYLES: Record<CompatibilityLevel, { key: string; class: string }> = {
 		compatible: {
 			key: 'compatibility.compatible',
@@ -27,6 +35,11 @@
 		}
 	};
 
+	/**
+	 * Adds or removes a species from the current selection.
+	 *
+	 * @param id - The species id to toggle.
+	 */
 	function toggle(id: string) {
 		selectedIds = selectedIds.includes(id)
 			? selectedIds.filter((x) => x !== id)

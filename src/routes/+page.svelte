@@ -1,3 +1,7 @@
+<!--
+@component
+Landing page: headline, tagline and calls to action into the two core features.
+-->
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { _ } from 'svelte-i18n';

@@ -1,6 +1,10 @@
 /**
  * Types describing the outcome of a compatibility evaluation between species.
+ *
+ * @remarks
  * The rules that produce these live in `./engine.ts`.
+ *
+ * @packageDocumentation
  */
 
 /** Verdict for a pair or an overall report, from best to worst. */

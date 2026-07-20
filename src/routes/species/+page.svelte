@@ -1,3 +1,8 @@
+<!--
+@component
+Species browse page: a searchable grid of species cards linking to each
+species' detail page.
+-->
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { _ } from 'svelte-i18n';
@@ -5,9 +10,10 @@
 
 	let { data }: { data: PageData } = $props();
 
+	/** Current free-text search query. */
 	let query = $state('');
 
-	// Case-insensitive filter over common and scientific names.
+	/** Species matching {@link query}, filtered case-insensitively over names. */
 	const filtered = $derived(
 		data.species.filter((s) => {
 			const q = query.trim().toLowerCase();

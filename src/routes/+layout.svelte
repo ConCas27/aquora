@@ -1,3 +1,7 @@
+<!--
+@component
+Root layout: the app shell (header + main content area) wrapping every page.
+-->
 <script lang="ts">
 	import './layout.css';
 	import favicon from '$lib/assets/favicon.svg';

@@ -1,11 +1,14 @@
 /**
  * Core domain model for an aquatic species.
  *
+ * @remarks
  * This is the single source of truth for what the app knows about a fish,
  * plant or invertebrate. It is intentionally UI- and transport-agnostic: the
  * same shape is produced today by the local seed data (`$lib/data`) and will
  * be produced tomorrow by the remote API. Keep presentation concerns (labels,
  * formatting, translations) out of this file.
+ *
+ * @packageDocumentation
  */
 
 /** Salinity the species requires. The app focuses on freshwater. */

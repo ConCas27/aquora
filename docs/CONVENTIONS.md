@@ -21,6 +21,50 @@ judgment-based and live here.
 - Model the domain with explicit types and unions (see `src/lib/domain/species/types.ts`). Types are documentation — keep them expressive.
 - Keep public function signatures typed explicitly, even when inference would work, at module boundaries.
 
+## Documentation (TSDoc)
+
+We document code with [**TSDoc**](https://tsdoc.org) — the standard doc-comment
+format for TypeScript. Its syntax is enforced by `eslint-plugin-tsdoc` (the
+`tsdoc/syntax` rule); keep `pnpm lint` clean.
+
+**What to document**
+
+- Every **exported** function, type, interface, class and non-trivial constant gets a `/** … */` TSDoc comment.
+- Non-exported helpers get a comment when their purpose isn't obvious from the name.
+- Each Svelte component gets a `<!-- @component … -->` comment describing what it renders (see below).
+
+**How to write it**
+
+- Open with a concise one-sentence summary in the imperative/descriptive mood ("Formats an inclusive range…", "Loads a single species…").
+- Use the standard block tags where they apply:
+  - `@param name - description` — note the **hyphen** required by TSDoc. Do **not** include the type (it's already in the signature).
+  - `@returns description`
+  - `@throws description` — for errors a caller should know about.
+  - `@typeParam T - description` — for generic type parameters.
+  - `@remarks` — for detail beyond the summary (design notes, caveats).
+  - `@example` — with a fenced ` ```ts ` code block.
+  - `@packageDocumentation` — on a file's top-level "module overview" comment so it isn't attached to the first declaration.
+- Cross-reference other symbols with `{@link SymbolName}`.
+- Don't restate the type system or narrate the obvious; explain intent, contracts and edge cases.
+
+**Example**
+
+````ts
+/**
+ * Formats an inclusive numeric range as a display string.
+ *
+ * @param range - The inclusive range to format.
+ * @param unit - Optional unit appended after the value (e.g. `'°C'`).
+ * @returns The range rendered as `"min–max unit"`.
+ *
+ * @example
+ * ```ts
+ * formatRange({ min: 22, max: 26 }, '°C'); // "22–26 °C"
+ * ```
+ */
+export function formatRange(range: Range, unit = ''): string { … }
+````
+
 ## Svelte 5 (runes)
 
 - Runes mode is enforced. Use `$state`, `$derived`, `$effect`, `$props`.
@@ -39,6 +83,7 @@ judgment-based and live here.
 - One component per file, `PascalCase.svelte`.
 - Group components by area under `src/lib/components/<area>/`.
 - Keep components focused; extract shared markup into a child component rather than duplicating it.
+- Document each component with a top-of-file `<!-- @component … -->` comment (Svelte surfaces it in editor tooltips), and use TSDoc on functions and non-trivial state inside `<script>`.
 
 ## Files & naming
 

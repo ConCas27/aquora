@@ -1,5 +1,12 @@
-// Public surface of the `$lib` module. Import shared code from `$lib` rather
-// than reaching into deep paths, e.g. `import { checkCompatibility } from '$lib'`.
+/**
+ * Public surface of the `$lib` module.
+ *
+ * @remarks
+ * Import shared code from `$lib` rather than reaching into deep paths, e.g.
+ * `import { checkCompatibility } from '$lib'`.
+ *
+ * @packageDocumentation
+ */
 
 // Domain types
 export type {
