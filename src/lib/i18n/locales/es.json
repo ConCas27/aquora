@@ -1,0 +1,42 @@
+{
+	"app": {
+		"name": "Aquora",
+		"tagline": "La enciclopedia del acuario de agua dulce"
+	},
+	"nav": {
+		"home": "Inicio",
+		"species": "Especies",
+		"compatibility": "Compatibilidad",
+		"language": "Idioma"
+	},
+	"home": {
+		"title": "Explora el mundo del agua dulce",
+		"subtitle": "Consulta especies, conoce sus necesidades y verifica si pueden convivir.",
+		"browseSpecies": "Ver especies",
+		"checkCompatibility": "Verificar compatibilidad"
+	},
+	"species": {
+		"listTitle": "Especies",
+		"listSubtitle": "Peces, plantas y otros animales acuáticos de agua dulce.",
+		"searchPlaceholder": "Buscar por nombre…",
+		"empty": "Ninguna especie coincide con tu búsqueda.",
+		"waterType": "Tipo de agua",
+		"temperament": "Temperamento",
+		"temperatureRange": "Temperatura",
+		"phRange": "pH",
+		"minTankSize": "Tamaño mínimo del acuario",
+		"notFound": "Especie no encontrada."
+	},
+	"compatibility": {
+		"title": "Verificador de compatibilidad",
+		"subtitle": "Selecciona dos o más especies para ver si son compatibles.",
+		"result": "Resultado",
+		"compatible": "Compatible",
+		"incompatible": "No compatible",
+		"caution": "Compatible con precaución"
+	},
+	"common": {
+		"loading": "Cargando…",
+		"backToList": "Volver a la lista"
+	}
+}

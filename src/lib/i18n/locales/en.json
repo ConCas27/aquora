@@ -1,0 +1,42 @@
+{
+	"app": {
+		"name": "Aquora",
+		"tagline": "The freshwater aquarium encyclopedia"
+	},
+	"nav": {
+		"home": "Home",
+		"species": "Species",
+		"compatibility": "Compatibility",
+		"language": "Language"
+	},
+	"home": {
+		"title": "Explore the freshwater world",
+		"subtitle": "Look up species, learn their needs, and check whether they can live together.",
+		"browseSpecies": "Browse species",
+		"checkCompatibility": "Check compatibility"
+	},
+	"species": {
+		"listTitle": "Species",
+		"listSubtitle": "Freshwater fish, plants and other aquatic life.",
+		"searchPlaceholder": "Search by name…",
+		"empty": "No species match your search.",
+		"waterType": "Water type",
+		"temperament": "Temperament",
+		"temperatureRange": "Temperature",
+		"phRange": "pH",
+		"minTankSize": "Minimum tank size",
+		"notFound": "Species not found."
+	},
+	"compatibility": {
+		"title": "Compatibility checker",
+		"subtitle": "Select two or more species to see whether they are compatible.",
+		"result": "Result",
+		"compatible": "Compatible",
+		"incompatible": "Not compatible",
+		"caution": "Compatible with caution"
+	},
+	"common": {
+		"loading": "Loading…",
+		"backToList": "Back to list"
+	}
+}

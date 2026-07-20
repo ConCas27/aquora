@@ -1,0 +1,6 @@
+allowBuilds:
+  '@tailwindcss/oxide': true
+  # Transitive dependencies of svelte-i18n's CLI. Their install scripts are not
+  # needed for the app at runtime, so we do not run them.
+  es5-ext: false
+  esbuild: false
