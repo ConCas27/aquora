@@ -85,11 +85,28 @@ export function formatRange(range: Range, unit = ''): string { … }
 - Keep components focused; extract shared markup into a child component rather than duplicating it.
 - Document each component with a top-of-file `<!-- @component … -->` comment (Svelte surfaces it in editor tooltips), and use TSDoc on functions and non-trivial state inside `<script>`.
 
-## Files & naming
+## File & folder naming
 
-- TypeScript modules: `kebab-case.ts` (e.g. `species-repository.ts`).
-- Types/interfaces: `PascalCase`. Functions/variables: `camelCase`. Constants that are true constants: `SCREAMING_SNAKE_CASE`.
-- Co-locate unit tests as `*.spec.ts` (or `*.svelte.spec.ts` for component tests) next to the code they cover.
+Filenames are standardized and **enforced by `eslint-plugin-check-file`** (see
+`eslint.config.js`), so `pnpm lint` fails on violations. The convention:
+
+| Kind                    | Convention                                 | Example                                     |
+| ----------------------- | ------------------------------------------ | ------------------------------------------- |
+| Svelte components       | `PascalCase.svelte`                        | `LanguageSwitcher.svelte`                   |
+| TypeScript / JS modules | `kebab-case.ts`                            | `species-repository.ts`, `format.ts`        |
+| Folders                 | `kebab-case`                               | `components/layout`, `domain/compatibility` |
+| Locale messages         | ISO code                                   | `en.json`, `es.json`                        |
+| Unit tests              | `<name>.spec.ts` / `<name>.svelte.spec.ts` | `engine.spec.ts`                            |
+| End-to-end tests        | `<name>.e2e.ts`                            | `home.e2e.ts`                               |
+
+Principles:
+
+- **Lean on the folder for context.** Prefer a short, generic name when the directory already says what the file is: `domain/compatibility/engine.ts`, not `compatibility-engine.ts`. Barrels are `index.ts`.
+- **Role suffixes are dotted and reserved for cross-cutting kinds** only: `.seed.ts` (seed data), `.spec.ts` / `.e2e.ts` (tests). The base name still must be kebab-case (`species.seed.ts`). Don't invent a suffix where a folder would do.
+- **Framework- and tool-owned files keep their required names** and are exempt from the rule: SvelteKit routes (`+page.svelte`, `+layout.ts`, `+server.ts`, `[slug]/`), root configs (`vite.config.ts`, `eslint.config.js`, …) and `src/app.html` / `src/app.d.ts`.
+
+Identifier casing (distinct from filenames): types/interfaces `PascalCase`,
+functions/variables `camelCase`, true constants `SCREAMING_SNAKE_CASE`.
 
 ## Tests
 

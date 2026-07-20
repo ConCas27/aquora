@@ -1,6 +1,7 @@
 import prettier from 'eslint-config-prettier';
 import path from 'node:path';
 import js from '@eslint/js';
+import checkFile from 'eslint-plugin-check-file';
 import svelte from 'eslint-plugin-svelte';
 import tsdoc from 'eslint-plugin-tsdoc';
 import { defineConfig, includeIgnoreFile } from 'eslint/config';
@@ -41,6 +42,34 @@ export default defineConfig(
 		plugins: { tsdoc },
 		rules: {
 			'tsdoc/syntax': 'warn'
+		}
+	},
+	{
+		// Enforce the file/folder naming convention. See docs/CONVENTIONS.md
+		// ("Files & naming"). SvelteKit's own route files (`+page.ts`, `[slug]`,
+		// …) are framework-mandated and deliberately left unchecked.
+		plugins: { 'check-file': checkFile },
+		rules: {
+			'check-file/filename-naming-convention': [
+				'error',
+				{
+					// App modules: kebab-case. `ignoreMiddleExtensions` lets role
+					// suffixes like `.seed`, `.spec`, `.e2e` through (only the base
+					// name is checked).
+					'src/lib/**/*.{ts,js}': 'KEBAB_CASE',
+					'e2e/**/*.{ts,js}': 'KEBAB_CASE',
+					// Svelte components: PascalCase.
+					'src/lib/**/*.svelte': 'PASCAL_CASE'
+				},
+				{ ignoreMiddleExtensions: true }
+			],
+			'check-file/folder-naming-convention': [
+				'error',
+				{
+					// Directories under $lib are kebab-case (e.g. `components/layout`).
+					'src/lib/**/': 'KEBAB_CASE'
+				}
+			]
 		}
 	},
 	{

@@ -32,6 +32,7 @@ structured so that swap touches one file (see "The API seam" below).
 - **Keep the domain pure:** business logic in `src/lib/domain` must not import Svelte, SvelteKit or any UI/browser API. It stays framework-agnostic and unit-tested.
 - **Go through the repository:** UI and pages read data via `speciesRepository` (`$lib`), never by importing seed data directly.
 - **Import from `$lib`** for shared code (`import { checkCompatibility } from '$lib'`) rather than deep relative paths where a barrel export exists.
+- **Name files by convention:** components `PascalCase.svelte`; all other TS/JS modules and folders `kebab-case`; lean on the folder for context (`domain/compatibility/engine.ts`); dotted role suffixes only for cross-cutting kinds (`.seed.ts`, `.spec.ts`, `.e2e.ts`). SvelteKit route files and root configs keep their mandated names. Enforced by `eslint-plugin-check-file`; full table in `docs/CONVENTIONS.md`.
 
 ## Directory map
 
