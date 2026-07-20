@@ -26,17 +26,17 @@ definition list.
 	]);
 </script>
 
-<a href={resolve('/species')} class="text-sm text-teal-600 hover:underline dark:text-teal-400">
+<a href={resolve('/species')} class="text-sm text-primary hover:underline">
 	← {$_('common.backToList')}
 </a>
 
 <h1 class="mt-4 text-3xl font-bold">{species.commonName}</h1>
-<p class="text-lg text-slate-500 italic">{species.scientificName}</p>
+<p class="text-lg text-content-muted italic">{species.scientificName}</p>
 
 <dl class="mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2">
 	{#each facts as fact (fact.key)}
-		<div class="rounded-lg border border-slate-200 p-3 dark:border-slate-700">
-			<dt class="text-xs tracking-wide text-slate-500 uppercase">{$_(fact.key)}</dt>
+		<div class="rounded-lg border border-border p-3">
+			<dt class="text-xs tracking-wide text-content-muted uppercase">{$_(fact.key)}</dt>
 			<dd class="mt-1 font-medium capitalize">{fact.value}</dd>
 		</div>
 	{/each}

@@ -9,6 +9,12 @@
 		"compatibility": "Compatibilidad",
 		"language": "Idioma"
 	},
+	"theme": {
+		"label": "Tema",
+		"light": "Claro",
+		"dark": "Oscuro",
+		"system": "Sistema"
+	},
 	"home": {
 		"title": "Explora el mundo del agua dulce",
 		"subtitle": "Consulta especies, conoce sus necesidades y verifica si pueden convivir.",

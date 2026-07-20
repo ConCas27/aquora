@@ -27,7 +27,7 @@ per supported locale and persists the choice via `setLocale`.
 <label class="flex items-center gap-2 text-sm">
 	<span class="sr-only">{$_('nav.language')}</span>
 	<select
-		class="rounded-md border border-slate-300 bg-white px-2 py-1 text-slate-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200"
+		class="rounded-md border border-border-input bg-input px-2 py-1 text-content"
 		value={$locale}
 		onchange={onChange}
 	>

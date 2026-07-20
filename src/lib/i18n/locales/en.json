@@ -9,6 +9,12 @@
 		"compatibility": "Compatibility",
 		"language": "Language"
 	},
+	"theme": {
+		"label": "Theme",
+		"light": "Light",
+		"dark": "Dark",
+		"system": "System"
+	},
 	"home": {
 		"title": "Explore the freshwater world",
 		"subtitle": "Look up species, learn their needs, and check whether they can live together.",

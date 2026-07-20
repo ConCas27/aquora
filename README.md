@@ -64,6 +64,7 @@ src/
       species/       # - the Species data model
       compatibility/ # - the compatibility rule engine (pure, unit-tested)
     i18n/         # svelte-i18n setup and locale message files
+    theme/        # Centralized light/dark theme controller
     utils/        # Small shared helpers
     index.ts      # Public `$lib` barrel — import shared code from '$lib'
   routes/         # SvelteKit file-based routes (pages & their load functions)

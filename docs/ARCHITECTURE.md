@@ -63,5 +63,49 @@ repository boundary.
 
 Tailwind CSS v4 with a CSS-first setup. The single stylesheet entry is
 `src/routes/layout.css`, which `@import`s Tailwind and enables the typography and
-forms plugins. There is no `tailwind.config.js`; theme customization, when
-needed, is done in CSS via `@theme`.
+forms plugins. There is no `tailwind.config.js`; theme customization is done in
+CSS via `@theme`.
+
+### Semantic color tokens
+
+Colors are centralized as **semantic tokens** in `layout.css` — the single
+source of truth for the palette. Components never use literal color scales
+(`bg-slate-900`, `text-teal-600`, `dark:*`); they use role-based utilities like
+`bg-surface`, `text-content`, `border-border` and `text-primary`.
+
+The tokens are defined in two layers:
+
+1. **Raw values** — `:root` and `.dark` blocks assign each role a value per
+   scheme (referencing Tailwind's built-in palette variables, e.g.
+   `--c-surface: var(--color-slate-900)` in `.dark`). This is the _only_ place
+   colors are chosen; edit here to retint a role or reskin the whole app.
+2. **Utility mapping** — an `@theme inline` block exposes each role as Tailwind
+   utilities. `inline` makes the generated utility reference the variable
+   directly, so the per-scheme overrides in layer 1 propagate automatically.
+
+Because a token resolves to the right value for the active scheme, one class
+(`bg-surface`) replaces the old `bg-white dark:bg-slate-900` pair. Adding a color
+role is a `layout.css`-only change.
+
+### Light / dark theme
+
+The color scheme is centralized in `src/lib/theme/theme.svelte.ts`, which
+exports the reactive `theme` singleton (a rune-backed `ThemeController`). It owns
+the single source of truth for the palette:
+
+- **Three modes** — `light`, `dark` and `system` (the default). `system` follows
+  the OS preference, tracked live via `matchMedia`.
+- **Persistence** — the chosen mode is saved to `localStorage`
+  (`aquora.theme`) and restored on the next visit.
+- **Application** — `theme.apply()` toggles the `dark` class (and a `data-theme`
+  attribute) on `<html>`. `layout.css` rewires Tailwind's `dark:` variant to that
+  class with `@custom-variant dark`, so every existing `dark:` utility responds
+  to the switch instead of the OS-only default. The root layout calls
+  `theme.init()` once and re-applies the palette from an `$effect`.
+- **No flash** — a tiny inline script in `src/app.html` applies the stored theme
+  before first paint. It duplicates the storage key and resolution rules by
+  necessity (it cannot import the module); keep the two in sync.
+
+The UI control is `ThemeSwitcher.svelte` in the header, next to the language
+switcher. Theming is a UI concern, so this code lives outside `src/lib/domain`,
+which stays framework- and DOM-agnostic.

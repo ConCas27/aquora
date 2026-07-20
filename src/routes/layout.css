@@ -1,3 +1,117 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
+
+/*
+ * Drive the `dark:` variant from a `.dark` class on an ancestor (set on <html>
+ * by the theme controller) instead of the OS-only `prefers-color-scheme`
+ * default. This is what lets the in-app light/dark switch take effect.
+ * See `src/lib/theme/theme.svelte.ts`.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * ── Semantic color tokens ──────────────────────────────────────────────────
+ * The single source of truth for the app palette. To reskin the app — or to
+ * tweak a single role in both themes — edit the raw values here; nothing else
+ * needs to change.
+ *
+ * Two layers:
+ *   1. `:root` / `.dark` below hold the raw value for each role, per scheme.
+ *      They reference Tailwind's built-in palette variables (`--color-slate-*`,
+ *      `--color-teal-*`, …) so we keep the standard scales.
+ *   2. `@theme inline` (further down) exposes each role as Tailwind utilities
+ *      (`bg-surface`, `text-primary`, `border-border`, …). `inline` makes the
+ *      utility point straight at the variable, so the `.dark` overrides here
+ *      propagate automatically.
+ *
+ * Usage rule: components must use these semantic utilities, never literal color
+ * utilities like `bg-slate-900` / `dark:*`. See `docs/CONVENTIONS.md`.
+ */
+:root {
+	/* Neutrals */
+	--c-page: var(--color-slate-50);
+	--c-surface: var(--color-white);
+	--c-surface-muted: var(--color-slate-100);
+	--c-input: var(--color-white);
+	--c-content: var(--color-slate-900);
+	--c-content-secondary: var(--color-slate-600);
+	--c-content-muted: var(--color-slate-500);
+	--c-border: var(--color-slate-200);
+	--c-border-input: var(--color-slate-300);
+
+	/* Brand */
+	--c-primary: var(--color-teal-600);
+	--c-primary-solid: var(--color-teal-600);
+	--c-primary-solid-hover: var(--color-teal-700);
+	--c-on-primary: var(--color-white);
+
+	/* Soft status/brand badges (tinted background + readable foreground) */
+	--c-primary-soft: var(--color-teal-100);
+	--c-primary-soft-fg: var(--color-teal-800);
+	--c-success-soft: var(--color-green-100);
+	--c-success-soft-fg: var(--color-green-800);
+	--c-warning-soft: var(--color-amber-100);
+	--c-warning-soft-fg: var(--color-amber-800);
+	--c-danger-soft: var(--color-red-100);
+	--c-danger-soft-fg: var(--color-red-800);
+}
+
+.dark {
+	/* Neutrals */
+	--c-page: var(--color-slate-950);
+	--c-surface: var(--color-slate-900);
+	--c-surface-muted: var(--color-slate-800);
+	--c-input: var(--color-slate-800);
+	--c-content: var(--color-slate-100);
+	--c-content-secondary: var(--color-slate-300);
+	--c-content-muted: var(--color-slate-400);
+	--c-border: var(--color-slate-700);
+	--c-border-input: var(--color-slate-600);
+
+	/* Brand — `primary` lightens for contrast on dark surfaces; the solid
+	   button keeps its saturated fill so white text stays legible. */
+	--c-primary: var(--color-teal-400);
+	--c-primary-solid: var(--color-teal-600);
+	--c-primary-solid-hover: var(--color-teal-700);
+	--c-on-primary: var(--color-white);
+
+	/* Soft badges: deep tint + light foreground */
+	--c-primary-soft: var(--color-teal-900);
+	--c-primary-soft-fg: var(--color-teal-200);
+	--c-success-soft: var(--color-green-900);
+	--c-success-soft-fg: var(--color-green-200);
+	--c-warning-soft: var(--color-amber-900);
+	--c-warning-soft-fg: var(--color-amber-200);
+	--c-danger-soft: var(--color-red-900);
+	--c-danger-soft-fg: var(--color-red-200);
+}
+
+@theme inline {
+	/* Neutrals */
+	--color-page: var(--c-page);
+	--color-surface: var(--c-surface);
+	--color-surface-muted: var(--c-surface-muted);
+	--color-input: var(--c-input);
+	--color-content: var(--c-content);
+	--color-content-secondary: var(--c-content-secondary);
+	--color-content-muted: var(--c-content-muted);
+	--color-border: var(--c-border);
+	--color-border-input: var(--c-border-input);
+
+	/* Brand */
+	--color-primary: var(--c-primary);
+	--color-primary-solid: var(--c-primary-solid);
+	--color-primary-solid-hover: var(--c-primary-solid-hover);
+	--color-on-primary: var(--c-on-primary);
+
+	/* Soft badges */
+	--color-primary-soft: var(--c-primary-soft);
+	--color-primary-soft-fg: var(--c-primary-soft-fg);
+	--color-success-soft: var(--c-success-soft);
+	--color-success-soft-fg: var(--c-success-soft-fg);
+	--color-warning-soft: var(--c-warning-soft);
+	--color-warning-soft-fg: var(--c-warning-soft-fg);
+	--color-danger-soft: var(--c-danger-soft);
+	--color-danger-soft-fg: var(--c-danger-soft-fg);
+}

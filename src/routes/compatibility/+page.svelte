@@ -23,15 +23,15 @@ combined verdict from the compatibility engine, plus the reasons per pair.
 	const LEVEL_STYLES: Record<CompatibilityLevel, { key: string; class: string }> = {
 		compatible: {
 			key: 'compatibility.compatible',
-			class: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200'
+			class: 'bg-success-soft text-success-soft-fg'
 		},
 		caution: {
 			key: 'compatibility.caution',
-			class: 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200'
+			class: 'bg-warning-soft text-warning-soft-fg'
 		},
 		incompatible: {
 			key: 'compatibility.incompatible',
-			class: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200'
+			class: 'bg-danger-soft text-danger-soft-fg'
 		}
 	};
 
@@ -48,14 +48,12 @@ combined verdict from the compatibility engine, plus the reasons per pair.
 </script>
 
 <h1 class="text-2xl font-bold">{$_('compatibility.title')}</h1>
-<p class="mt-1 text-slate-600 dark:text-slate-300">{$_('compatibility.subtitle')}</p>
+<p class="mt-1 text-content-secondary">{$_('compatibility.subtitle')}</p>
 
 <div class="mt-6 grid gap-8 md:grid-cols-2">
 	<fieldset class="grid gap-2">
 		{#each data.species as species (species.id)}
-			<label
-				class="flex items-center gap-3 rounded-lg border border-slate-200 p-3 dark:border-slate-700"
-			>
+			<label class="flex items-center gap-3 rounded-lg border border-border p-3">
 				<input
 					type="checkbox"
 					checked={selectedIds.includes(species.id)}
@@ -63,18 +61,18 @@ combined verdict from the compatibility engine, plus the reasons per pair.
 				/>
 				<span>
 					<span class="font-medium">{species.commonName}</span>
-					<span class="block text-sm text-slate-500 italic">{species.scientificName}</span>
+					<span class="block text-sm text-content-muted italic">{species.scientificName}</span>
 				</span>
 			</label>
 		{/each}
 	</fieldset>
 
 	<div>
-		<h2 class="text-sm font-semibold tracking-wide text-slate-500 uppercase">
+		<h2 class="text-sm font-semibold tracking-wide text-content-muted uppercase">
 			{$_('compatibility.result')}
 		</h2>
 		{#if selected.length < 2}
-			<p class="mt-2 text-slate-500">{$_('compatibility.subtitle')}</p>
+			<p class="mt-2 text-content-muted">{$_('compatibility.subtitle')}</p>
 		{:else}
 			<span
 				class="mt-2 inline-block rounded-full px-3 py-1 text-sm font-semibold {LEVEL_STYLES[
@@ -86,9 +84,9 @@ combined verdict from the compatibility engine, plus the reasons per pair.
 
 			<ul class="mt-4 space-y-2 text-sm">
 				{#each report.pairs.filter((p) => p.reasons.length > 0) as pair (pair.a + pair.b)}
-					<li class="rounded-md border border-slate-200 p-2 dark:border-slate-700">
+					<li class="rounded-md border border-border p-2">
 						<span class="font-medium">{pair.a} ↔ {pair.b}</span>
-						<span class="ml-2 text-slate-500">
+						<span class="ml-2 text-content-muted">
 							{pair.reasons.map((r) => r.code).join(', ')}
 						</span>
 					</li>

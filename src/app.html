@@ -4,6 +4,25 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
+		<script>
+			// Apply the stored theme before first paint to avoid a flash of the
+			// wrong palette. Mirrors the logic in src/lib/theme/theme.svelte.ts;
+			// keep the storage key and resolution rules in sync.
+			(function () {
+				try {
+					var stored = localStorage.getItem('aquora.theme');
+					var mode = stored === 'light' || stored === 'dark' ? stored : 'system';
+					var dark =
+						mode === 'dark' ||
+						(mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+					var root = document.documentElement;
+					root.classList.toggle('dark', dark);
+					root.dataset.theme = dark ? 'dark' : 'light';
+				} catch (e) {
+					// Ignore: storage may be unavailable (private mode, etc.).
+				}
+			})();
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

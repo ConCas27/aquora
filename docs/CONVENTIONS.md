@@ -72,6 +72,14 @@ export function formatRange(range: Range, unit = ''): string { … }
 - Prefer `$derived` over `$effect` for computed values; reserve `$effect` for genuine side effects.
 - Do not use legacy Svelte 4 syntax (`export let`, `$:` labels, `on:click`). Use `onclick`-style attributes.
 
+## Styling (Tailwind + semantic tokens)
+
+- **Use semantic color tokens, never literal color scales.** Style with `bg-surface`, `text-content`, `border-border`, `text-primary`, etc. — do **not** use `bg-slate-900`, `text-teal-600` or `dark:*` color variants in components. The tokens are theme-aware, so a single class works in both light and dark mode.
+- The tokens are defined once in [`src/routes/layout.css`](../src/routes/layout.css) (raw values under `:root` / `.dark`, exposed as utilities via `@theme inline`). To change a color everywhere, or to reskin the app, edit that file — components never change.
+- Need a color role that doesn't exist yet? Add a token in `layout.css` (both `:root` and `.dark`, plus the `@theme inline` mapping) rather than reaching for a literal scale in a component.
+- The token roles: neutrals (`page`, `surface`, `surface-muted`, `input`, `content`, `content-secondary`, `content-muted`, `border`, `border-input`), brand (`primary`, `primary-solid`, `primary-solid-hover`, `on-primary`) and soft badges (`primary-soft`, `success-soft`, `warning-soft`, `danger-soft`, each with a matching `*-fg` foreground).
+- Light/dark is toggled by the `theme` controller (`src/lib/theme/theme.svelte.ts`), which sets a `.dark` class on `<html>`; `layout.css` wires Tailwind's `dark:` variant to that class.
+
 ## Architecture rules
 
 - **Domain stays pure.** Nothing in `src/lib/domain` imports Svelte, SvelteKit or browser APIs.
