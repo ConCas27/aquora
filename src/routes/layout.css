@@ -16,10 +16,12 @@
  * tweak a single role in both themes — edit the raw values here; nothing else
  * needs to change.
  *
+ * Palette: "River Stone" — a rheophile biotope (fast water over wet basalt
+ * and moss). Custom hex values rather than Tailwind's built-in scales, since
+ * this palette isn't one of the standard ones.
+ *
  * Two layers:
  *   1. `:root` / `.dark` below hold the raw value for each role, per scheme.
- *      They reference Tailwind's built-in palette variables (`--color-slate-*`,
- *      `--color-teal-*`, …) so we keep the standard scales.
  *   2. `@theme inline` (further down) exposes each role as Tailwind utilities
  *      (`bg-surface`, `text-primary`, `border-border`, …). `inline` makes the
  *      utility point straight at the variable, so the `.dark` overrides here
@@ -30,61 +32,61 @@
  */
 :root {
 	/* Neutrals */
-	--c-page: var(--color-slate-50);
-	--c-surface: var(--color-white);
-	--c-surface-muted: var(--color-slate-100);
-	--c-input: var(--color-white);
-	--c-content: var(--color-slate-900);
-	--c-content-secondary: var(--color-slate-600);
-	--c-content-muted: var(--color-slate-500);
-	--c-border: var(--color-slate-200);
-	--c-border-input: var(--color-slate-300);
+	--c-page: #e7e9e2;
+	--c-surface: #f5f6f1;
+	--c-surface-muted: #dbdecf;
+	--c-input: #f5f6f1;
+	--c-content: #232823;
+	--c-content-secondary: #52584f;
+	--c-content-muted: #6b7164;
+	--c-border: #c8cebe;
+	--c-border-input: #b6bda9;
 
 	/* Brand */
-	--c-primary: var(--color-teal-600);
-	--c-primary-solid: var(--color-teal-600);
-	--c-primary-solid-hover: var(--color-teal-700);
-	--c-on-primary: var(--color-white);
+	--c-primary: #3f5d3c;
+	--c-primary-solid: #3f5d3c;
+	--c-primary-solid-hover: #33492f;
+	--c-on-primary: #ffffff;
 
 	/* Soft status/brand badges (tinted background + readable foreground) */
-	--c-primary-soft: var(--color-teal-100);
-	--c-primary-soft-fg: var(--color-teal-800);
-	--c-success-soft: var(--color-green-100);
-	--c-success-soft-fg: var(--color-green-800);
-	--c-warning-soft: var(--color-amber-100);
-	--c-warning-soft-fg: var(--color-amber-800);
-	--c-danger-soft: var(--color-red-100);
-	--c-danger-soft-fg: var(--color-red-800);
+	--c-primary-soft: #d3ddc7;
+	--c-primary-soft-fg: #2e4a29;
+	--c-success-soft: #d6e4ce;
+	--c-success-soft-fg: #2e4a29;
+	--c-warning-soft: #ead9ae;
+	--c-warning-soft-fg: #6b4f14;
+	--c-danger-soft: #e3c6be;
+	--c-danger-soft-fg: #6e2f20;
 }
 
 .dark {
 	/* Neutrals */
-	--c-page: var(--color-slate-950);
-	--c-surface: var(--color-slate-900);
-	--c-surface-muted: var(--color-slate-800);
-	--c-input: var(--color-slate-800);
-	--c-content: var(--color-slate-100);
-	--c-content-secondary: var(--color-slate-300);
-	--c-content-muted: var(--color-slate-400);
-	--c-border: var(--color-slate-700);
-	--c-border-input: var(--color-slate-600);
+	--c-page: #141712;
+	--c-surface: #1e231c;
+	--c-surface-muted: #262d22;
+	--c-input: #1e231c;
+	--c-content: #e2e6dc;
+	--c-content-secondary: #b3baa9;
+	--c-content-muted: #94998a;
+	--c-border: #333b2c;
+	--c-border-input: #414a35;
 
 	/* Brand — `primary` lightens for contrast on dark surfaces; the solid
 	   button keeps its saturated fill so white text stays legible. */
-	--c-primary: var(--color-teal-400);
-	--c-primary-solid: var(--color-teal-600);
-	--c-primary-solid-hover: var(--color-teal-700);
-	--c-on-primary: var(--color-white);
+	--c-primary: #7fa671;
+	--c-primary-solid: #3f5d3c;
+	--c-primary-solid-hover: #33492f;
+	--c-on-primary: #ffffff;
 
 	/* Soft badges: deep tint + light foreground */
-	--c-primary-soft: var(--color-teal-900);
-	--c-primary-soft-fg: var(--color-teal-200);
-	--c-success-soft: var(--color-green-900);
-	--c-success-soft-fg: var(--color-green-200);
-	--c-warning-soft: var(--color-amber-900);
-	--c-warning-soft-fg: var(--color-amber-200);
-	--c-danger-soft: var(--color-red-900);
-	--c-danger-soft-fg: var(--color-red-200);
+	--c-primary-soft: #2c3a22;
+	--c-primary-soft-fg: #c3d9b3;
+	--c-success-soft: #263323;
+	--c-success-soft-fg: #b3ce9f;
+	--c-warning-soft: #423318;
+	--c-warning-soft-fg: #e2c081;
+	--c-danger-soft: #402720;
+	--c-danger-soft-fg: #dda58f;
 }
 
 @theme inline {
