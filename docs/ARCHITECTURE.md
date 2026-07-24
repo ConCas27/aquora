@@ -87,6 +87,15 @@ Because a token resolves to the right value for the active scheme, one class
 (`bg-surface`) replaces the old `bg-white dark:bg-slate-900` pair. Adding a color
 role is a `layout.css`-only change.
 
+### Responsive breakpoints
+
+The viewport scale is centralized the same way colors are: an `@theme` block in
+`layout.css` declares each breakpoint as a `--breakpoint-*` token, making it the
+single source of truth. The values are Tailwind's standard scale
+(`sm`/`md`/`lg`/`xl`/`2xl`) plus a custom `xs` (30rem / 480px) for small phones,
+so the familiar prefixes keep their meaning. The app is built mobile-first and
+its content is capped at `max-w-5xl` (64rem), so `xl`/`2xl` seldom affect layout.
+
 ### Light / dark theme
 
 The color scheme is centralized in `src/lib/theme/theme.svelte.ts`, which

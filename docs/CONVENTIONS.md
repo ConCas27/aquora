@@ -80,6 +80,13 @@ export function formatRange(range: Range, unit = ''): string { … }
 - The token roles: neutrals (`page`, `surface`, `surface-muted`, `input`, `content`, `content-secondary`, `content-muted`, `border`, `border-input`), brand (`primary`, `primary-solid`, `primary-solid-hover`, `on-primary`) and soft badges (`primary-soft`, `success-soft`, `warning-soft`, `danger-soft`, each with a matching `*-fg` foreground).
 - Light/dark is toggled by the `theme` controller (`src/lib/theme/theme.svelte.ts`), which sets a `.dark` class on `<html>`; `layout.css` wires Tailwind's `dark:` variant to that class.
 
+### Responsive design
+
+- **Design mobile-first.** Write the base (unprefixed) styles for the smallest screen, then layer wider layouts on with breakpoint prefixes (`xs:`, `sm:`, `md:`, …). Each prefix is a `min-width`, so it applies at that width **and up** — never assume a utility only affects one band.
+- **Breakpoints are centralized tokens.** They're declared once in [`src/routes/layout.css`](../src/routes/layout.css) under `@theme` as `--breakpoint-*`, the single source of truth (same spirit as the color tokens). The scale is Tailwind's standard `sm`/`md`/`lg`/`xl`/`2xl` (so those prefixes keep their usual meaning) plus a custom **`xs` (30rem / 480px)** for small phones. Change or add a breakpoint there, not inline.
+- Page content is capped at `max-w-5xl` (64rem), so `xl`/`2xl` rarely change layout; the useful range in practice is `xs`–`lg`.
+- **Every new component and page must be checked at narrow widths.** The header, for example, stacks vertically below `sm` and its nav wraps, so five controls never overflow a phone screen.
+
 ## Architecture rules
 
 - **Domain stays pure.** Nothing in `src/lib/domain` imports Svelte, SvelteKit or browser APIs.

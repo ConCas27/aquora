@@ -11,6 +11,27 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
+ * ── Responsive breakpoints ──────────────────────────────────────────────────
+ * The app's viewport scale, declared explicitly as the single source of truth
+ * (same spirit as the color tokens below). These are Tailwind's standard values
+ * — so `sm:`/`md:`/`lg:`/`xl:`/`2xl:` keep their usual, widely-understood
+ * meaning — plus a custom `xs` for small phones.
+ *
+ * Mobile-first: base styles target the smallest screen, and each `<prefix>:`
+ * utility layers on at that min-width and up. Page content is capped at
+ * `max-w-5xl` (64rem), so in practice `xl`/`2xl` rarely change layout; the
+ * useful range is `xs`–`lg`.
+ */
+@theme {
+	--breakpoint-xs: 30rem; /* 480px — small phones / large phones */
+	--breakpoint-sm: 40rem; /* 640px */
+	--breakpoint-md: 48rem; /* 768px */
+	--breakpoint-lg: 64rem; /* 1024px */
+	--breakpoint-xl: 80rem; /* 1280px */
+	--breakpoint-2xl: 96rem; /* 1536px */
+}
+
+/*
  * ── Semantic color tokens ──────────────────────────────────────────────────
  * The single source of truth for the app palette. To reskin the app — or to
  * tweak a single role in both themes — edit the raw values here; nothing else

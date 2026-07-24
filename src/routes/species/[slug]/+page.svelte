@@ -33,7 +33,7 @@ definition list.
 <h1 class="mt-4 text-3xl font-bold">{species.commonName}</h1>
 <p class="text-lg text-content-muted italic">{species.scientificName}</p>
 
-<dl class="mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+<dl class="mt-6 grid gap-x-6 gap-y-3 xs:grid-cols-2">
 	{#each facts as fact (fact.key)}
 		<div class="rounded-lg border border-border p-3">
 			<dt class="text-xs tracking-wide text-content-muted uppercase">{$_(fact.key)}</dt>

@@ -34,12 +34,14 @@ highlighting) and the language switcher.
 </script>
 
 <header class="border-b border-border bg-surface">
-	<div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
+	<div
+		class="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+	>
 		<a href={resolve('/')} class="text-lg font-bold text-primary">
 			{$_('app.name')}
 		</a>
 
-		<nav class="flex items-center gap-4">
+		<nav class="flex flex-wrap items-center gap-x-4 gap-y-2">
 			{#each links as link (link.href)}
 				<a
 					href={link.href}

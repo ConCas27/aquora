@@ -9,7 +9,7 @@ Landing page: headline, tagline and calls to action into the two core features.
 </script>
 
 <section class="mx-auto max-w-2xl py-12 text-center">
-	<h1 class="text-4xl font-bold tracking-tight">{$_('home.title')}</h1>
+	<h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{$_('home.title')}</h1>
 	<p class="mt-4 text-lg text-content-secondary">{$_('home.subtitle')}</p>
 
 	<div class="mt-8 flex flex-wrap justify-center gap-4">
