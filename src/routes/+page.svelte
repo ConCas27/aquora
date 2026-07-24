@@ -5,6 +5,7 @@ Landing page: headline, tagline and calls to action into the two core features.
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { _ } from 'svelte-i18n';
+	import { PrimaryButton, SecondaryButton } from '$lib';
 </script>
 
 <section class="mx-auto max-w-2xl py-12 text-center">
@@ -12,17 +13,11 @@ Landing page: headline, tagline and calls to action into the two core features.
 	<p class="mt-4 text-lg text-content-secondary">{$_('home.subtitle')}</p>
 
 	<div class="mt-8 flex flex-wrap justify-center gap-4">
-		<a
-			href={resolve('/species')}
-			class="rounded-lg bg-primary-solid px-5 py-2.5 font-medium text-on-primary transition-colors hover:bg-primary-solid-hover"
-		>
+		<PrimaryButton type="link" href={resolve('/species')}>
 			{$_('home.browseSpecies')}
-		</a>
-		<a
-			href={resolve('/compatibility')}
-			class="rounded-lg border border-border-input px-5 py-2.5 font-medium transition-colors hover:bg-surface-muted"
-		>
+		</PrimaryButton>
+		<SecondaryButton type="link" href={resolve('/compatibility')}>
 			{$_('home.checkCompatibility')}
-		</a>
+		</SecondaryButton>
 	</div>
 </section>

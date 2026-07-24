@@ -37,3 +37,10 @@ export type { ThemeMode, ResolvedTheme, ThemeController } from './theme/theme.sv
 
 // Utils
 export { formatRange } from './utils/format';
+
+// Components
+export { default as Header } from './components/layout/Header.svelte';
+export { default as LanguageSwitcher } from './components/layout/LanguageSwitcher.svelte';
+export { default as ThemeSwitcher } from './components/layout/ThemeSwitcher.svelte';
+export { default as PrimaryButton } from './components/common/PrimaryButton.svelte';
+export { default as SecondaryButton } from './components/common/SecondaryButton.svelte';

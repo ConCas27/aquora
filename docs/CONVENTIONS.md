@@ -92,6 +92,35 @@ export function formatRange(range: Range, unit = ''): string { … }
 - Group components by area under `src/lib/components/<area>/`.
 - Keep components focused; extract shared markup into a child component rather than duplicating it.
 - Document each component with a top-of-file `<!-- @component … -->` comment (Svelte surfaces it in editor tooltips), and use TSDoc on functions and non-trivial state inside `<script>`.
+- Re-export every component as `export { default as Name } from './components/<area>/Name.svelte';` from the `$lib` barrel (`src/lib/index.ts`), so pages import it as `import { Header } from '$lib'` instead of a deep path. Exception: a component importing a sibling from the same `<area>/` folder (e.g. `Header.svelte` importing `LanguageSwitcher.svelte`) keeps the relative import, to avoid a circular import through the barrel.
+
+### Generic components (`components/common/`)
+
+Generic, reusable UI primitives with no domain knowledge — buttons, inputs,
+dropdowns, links, etc. — live in `src/lib/components/common/` (e.g.
+`PrimaryButton.svelte`, `SecondaryButton.svelte`). Area-specific components
+(`Header.svelte`, …) stay in their own `components/<area>/` folder instead.
+
+Every component in `common/` follows the same prop shape:
+
+- It extends the native element's attributes type (e.g. `HTMLButtonAttributes` /
+  `HTMLAnchorAttributes` from `svelte/elements`, `Omit`-ing `class`) and forwards
+  anything not explicitly destructured via `{...rest}`, so consumers can pass
+  `onclick`, `disabled`, `aria-*`, etc. as if they were using the plain HTML
+  element.
+- It accepts a `classNames?: string` prop, appended after the component's
+  default classes, so a consumer can extend or override the default styling
+  instead of the standard `class` attribute (kept out of the props type to
+  avoid the two being confused). Because Tailwind utilities share specificity,
+  this only reliably overrides defaults touching different properties than
+  `classNames` — see the `@remarks` on `PrimaryButton`'s `classNames` prop.
+- Content is passed as a `children: Snippet` prop and rendered with
+  `{@render children()}`.
+- Where a component can render as more than one element — `PrimaryButton` and
+  `SecondaryButton` render an `<a>` when given `type="link"` (plus `href`), or
+  a `<button>` for the default `type="button"` — `type` is the discriminant
+  that picks the element, not the native `<button type>` attribute (the
+  rendered `<button>` always keeps its native type as `"button"`).
 
 ## File & folder naming
 

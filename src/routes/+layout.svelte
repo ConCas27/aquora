@@ -5,8 +5,7 @@ Root layout: the app shell (header + main content area) wrapping every page.
 <script lang="ts">
 	import './layout.css';
 	import favicon from '$lib/assets/favicon.svg';
-	import Header from '$lib/components/layout/Header.svelte';
-	import { theme } from '$lib';
+	import { Header, theme } from '$lib';
 
 	let { children } = $props();
 

@@ -38,7 +38,8 @@ structured so that swap touches one file (see "The API seam" below).
 ## Directory map
 
 ```
-src/lib/components/  Reusable components, grouped by area (layout/, …).
+src/lib/components/  Reusable components, grouped by area (layout/, common/, …).
+  common/            Generic UI primitives (buttons, inputs, …); see docs/CONVENTIONS.md.
 src/lib/data/        Seed data (species.seed.ts) + species-repository.ts (the API seam).
 src/lib/domain/      Pure domain model & logic.
   species/           Species types.
