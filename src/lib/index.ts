@@ -34,3 +34,6 @@ export type { SpeciesRepository } from './data/species-repository';
 // Theme
 export { theme, isThemeMode, THEME_MODES, DEFAULT_THEME } from './theme/theme.svelte';
 export type { ThemeMode, ResolvedTheme, ThemeController } from './theme/theme.svelte';
+
+// Utils
+export { formatRange } from './utils/format';

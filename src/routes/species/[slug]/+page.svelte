@@ -6,7 +6,7 @@ definition list.
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { _ } from 'svelte-i18n';
-	import { formatRange } from '$lib/utils/format';
+	import { formatRange } from '$lib';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
