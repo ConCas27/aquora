@@ -15,7 +15,10 @@ Root layout: the app shell (header + main content area) wrapping every page.
 	$effect(() => theme.apply());
 </script>
 
-<svelte:head><link rel="icon" href={favicon} /></svelte:head>
+<svelte:head>
+	<title>Aquora</title>
+	<link rel="icon" href={favicon} />
+</svelte:head>
 
 <div class="flex min-h-screen flex-col bg-page text-content">
 	<Header />
