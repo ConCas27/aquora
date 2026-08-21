@@ -2,7 +2,9 @@
 
 Thanks for working on Aquora! This guide covers the day-to-day workflow. For
 _how the code should look_, see [`CONVENTIONS.md`](CONVENTIONS.md); for _how the
-app is built_, see [`ARCHITECTURE.md`](ARCHITECTURE.md).
+app is built_, see [`ARCHITECTURE.md`](ARCHITECTURE.md). For a condensed summary
+of the project, stack and ground rules — the source of truth AI assistants read
+— see [`PROJECT_CONTEXT.md`](../PROJECT_CONTEXT.md).
 
 ## Setup
 

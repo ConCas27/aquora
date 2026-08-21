@@ -80,7 +80,8 @@ docs/             # Architecture, conventions and contributor docs
 - [`docs/CONVENTIONS.md`](docs/CONVENTIONS.md) — coding conventions to follow.
 - [`docs/I18N.md`](docs/I18N.md) — how internationalization works and how to add a language.
 - [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) — workflow, commits and reviews.
-- [`CLAUDE.md`](CLAUDE.md) — context for AI coding assistants.
+- [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md) — the condensed source of truth on the project, stack and ground rules (shared by humans and AI assistants).
+- [`CLAUDE.md`](CLAUDE.md) — Claude-specific instructions, on top of `PROJECT_CONTEXT.md`.
 
 ## Language policy
 
